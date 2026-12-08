@@ -1,0 +1,283 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Orders Management — Tava Admin</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'terracotta': '#E85D04',
+        'on-terracotta': '#1A1A1A',
+        'terracotta-soft': '#FFEDE7',
+        'on-terracotta-soft': '#581E00',
+        'primary': '#B84400',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#9E3A00',
+        'secondary': '#474746',
+        'on-secondary': '#FFFFFF',
+        'background': '#FAFAFA',
+        'on-background': '#1A1A1A',
+        'surface': '#FFFFFF',
+        'on-surface': '#1A1A1A',
+        'surface-container-low': '#F3F0EF',
+        'surface-container': '#E5E2E1',
+        'on-surface-variant': '#474746',
+        'muted': '#5F5E5E',
+        'outline': '#787776',
+        'outline-variant': '#E5E2E1',
+        'status-new-bg': '#E3DFFF',
+        'status-new-text': '#1F00A4',
+        'status-preparing-bg': '#FFEDE3',
+        'status-preparing-text': '#6E3900',
+        'status-cancelled-bg': '#FFEDEA',
+        'status-cancelled-text': '#93000B',
+        'status-paid-bg': '#C9FDD4',
+        'status-paid-text': '#05381D',
+        'status-unpaid-bg': '#F3F0EF',
+        'status-unpaid-text': '#474746',
+        'success': '#215032',
+        'on-success': '#FFFFFF',
+        'warning': '#904D00',
+        'on-warning': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'card-dark': '#1C1B1B',
+        'on-card-dark': '#FFFFFF',
+        'card-terracotta': '#7C2E00',
+        'on-card-terracotta': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-lg': ['20px', { lineHeight: '28px', letterSpacing: '0.5px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;family=Red+Hat+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row bg-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Persistent Admin Left Sidebar -->
+    <aside class="w-64 shrink-0 bg-surface border-r border-outline-variant min-h-[1024px] hidden lg:flex flex-col justify-between p-5" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-6">
+        <div class="flex items-center justify-between px-2">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-lg bg-terracotta text-on-terracotta flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">skillet</span>
+            </div>
+            <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Tava</span>
+          </div>
+          <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-surface-container-low text-on-surface-variant font-label text-label-sm">Admin</span>
+        </div>
+
+        <nav aria-label="Admin navigation" class="flex flex-col gap-1">
+          <a href="../admin-dishes/AdminDishes.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low font-label text-label-lg transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">restaurant_menu</span>
+            <span data-design-text-token="label-lg">Dishes Management</span>
+          </a>
+          <a href="../admin-orders/AdminOrders.html" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-terracotta-soft text-on-terracotta-soft font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">receipt_long</span>
+            <span data-design-text-token="label-lg">Orders Management</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="pt-4 border-t border-outline-variant">
+        <a href="../customer-menu/MenuOrdering.html" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low font-label text-label-lg transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-lg">Back to Menu</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Mobile Admin Header -->
+    <header class="lg:hidden h-16 bg-surface border-b border-outline-variant px-4 flex items-center justify-between sticky top-0 z-30">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-lg bg-terracotta text-on-terracotta flex items-center justify-center">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">skillet</span>
+        </div>
+        <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Tava Admin</span>
+      </div>
+      <button type="button" onclick="document.getElementById(&#39;admin-mobile-nav&#39;).classList.toggle(&#39;hidden&#39;)" aria-label="Toggle admin menu" class="w-9 h-9 rounded border border-outline-variant flex items-center justify-center">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+      </button>
+    </header>
+    <div id="admin-mobile-nav" class="hidden lg:hidden bg-surface border-b border-outline-variant px-4 py-3 flex flex-col gap-1">
+      <a href="../admin-dishes/AdminDishes.html" class="px-3 py-2 rounded text-on-surface-variant font-label text-label-lg">Dishes Management</a>
+      <a href="../admin-orders/AdminOrders.html" class="px-3 py-2 rounded bg-terracotta-soft text-on-terracotta-soft font-label text-label-lg">Orders Management</a>
+      <a href="../customer-menu/MenuOrdering.html" class="px-3 py-2 rounded text-on-surface-variant font-label text-label-lg">Back to Menu</a>
+    </div>
+
+    <!-- Main Admin Content -->
+    <main class="flex-1 p-4 sm:p-6 lg:p-8 flex flex-col gap-6 max-w-6xl w-full mx-auto">
+      <header class="flex flex-col gap-1">
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-background">Orders Management</h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Monitor incoming customer orders and update kitchen preparation statuses.</p>
+      </header>
+
+      <!-- Orders Table -->
+      <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="bg-surface border border-outline-variant rounded-xl overflow-x-auto">
+        <table class="w-full text-left border-collapse min-w-[760px]">
+          <thead class="bg-surface-container-low border-b border-outline-variant">
+            <tr>
+              <th scope="col" class="px-5 py-3.5 text-on-surface-variant"><span data-design-text-token="label-md" class="font-label text-label-md">Order ID</span></th>
+              <th scope="col" class="px-5 py-3.5 text-on-surface-variant"><span data-design-text-token="label-md" class="font-label text-label-md">Customer</span></th>
+              <th scope="col" class="px-5 py-3.5 text-on-surface-variant"><span data-design-text-token="label-md" class="font-label text-label-md">Total</span></th>
+              <th scope="col" class="px-5 py-3.5 text-on-surface-variant"><span data-design-text-token="label-md" class="font-label text-label-md">Payment</span></th>
+              <th scope="col" class="px-5 py-3.5 text-on-surface-variant"><span data-design-text-token="label-md" class="font-label text-label-md">Created At</span></th>
+              <th scope="col" class="px-5 py-3.5 text-on-surface-variant"><span data-design-text-token="label-md" class="font-label text-label-md">Status</span></th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-outline-variant">
+            <tr class="hover:bg-background transition-colors duration-state-change">
+              <td class="px-5 py-4"><span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">#ORD-1042</span></td>
+              <td class="px-5 py-4">
+                <div class="flex flex-col">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Amira Karimova</span>
+                  <span data-design-text-token="body-sm" class="font-mono text-body-sm text-on-surface-variant tabular-nums">usr_8f42a91c</span>
+                </div>
+              </td>
+              <td class="px-5 py-4"><span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface tabular-nums">$38.50</span></td>
+              <td class="px-5 py-4">
+                <span data-component-id="badge-status-unpaid" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-2.5 py-1 rounded-full bg-status-unpaid-bg text-status-unpaid-text">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Unpaid</span>
+                </span>
+              </td>
+              <td class="px-5 py-4"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant tabular-nums">Dec 5, 2026 · 14:20</span></td>
+              <td class="px-5 py-4">
+                <select aria-label="Status for ORD-1042" onchange="styleSelect(this)" class="rounded-full border border-outline-variant px-3 py-1.5 font-label text-label-sm bg-status-new-bg text-status-new-text focus:outline-none focus:ring-1 focus:ring-terracotta cursor-pointer">
+                  <option value="yangi" selected>yangi</option>
+                  <option value="tayyorlanmoqda">tayyorlanmoqda</option>
+                  <option value="bekor_qilindi">bekor_qilindi</option>
+                </select>
+              </td>
+            </tr>
+
+            <tr class="hover:bg-background transition-colors duration-state-change">
+              <td class="px-5 py-4"><span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">#ORD-1039</span></td>
+              <td class="px-5 py-4">
+                <div class="flex flex-col">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Sardorbek Alimov</span>
+                  <span data-design-text-token="body-sm" class="font-mono text-body-sm text-on-surface-variant tabular-nums">usr_3b19d04e</span>
+                </div>
+              </td>
+              <td class="px-5 py-4"><span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface tabular-nums">$58.00</span></td>
+              <td class="px-5 py-4">
+                <span data-component-id="badge-status-paid" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center px-2.5 py-1 rounded-full bg-status-paid-bg text-status-paid-text">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Paid</span>
+                </span>
+              </td>
+              <td class="px-5 py-4"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant tabular-nums">Dec 5, 2026 · 12:45</span></td>
+              <td class="px-5 py-4">
+                <select aria-label="Status for ORD-1039" onchange="styleSelect(this)" class="rounded-full border border-outline-variant px-3 py-1.5 font-label text-label-sm bg-status-preparing-bg text-status-preparing-text focus:outline-none focus:ring-1 focus:ring-terracotta cursor-pointer">
+                  <option value="yangi">yangi</option>
+                  <option value="tayyorlanmoqda" selected>tayyorlanmoqda</option>
+                  <option value="bekor_qilindi">bekor_qilindi</option>
+                </select>
+              </td>
+            </tr>
+
+            <tr class="hover:bg-background transition-colors duration-state-change">
+              <td class="px-5 py-4"><span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface tabular-nums">#ORD-1031</span></td>
+              <td class="px-5 py-4">
+                <div class="flex flex-col">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Madina Rustamova</span>
+                  <span data-design-text-token="body-sm" class="font-mono text-body-sm text-on-surface-variant tabular-nums">usr_7c52f11a</span>
+                </div>
+              </td>
+              <td class="px-5 py-4"><span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface tabular-nums">$31.50</span></td>
+              <td class="px-5 py-4">
+                <span data-component-id="badge-status-unpaid" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center px-2.5 py-1 rounded-full bg-status-unpaid-bg text-status-unpaid-text">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Unpaid</span>
+                </span>
+              </td>
+              <td class="px-5 py-4"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant tabular-nums">Dec 4, 2026 · 19:10</span></td>
+              <td class="px-5 py-4">
+                <select aria-label="Status for ORD-1031" onchange="styleSelect(this)" class="rounded-full border border-outline-variant px-3 py-1.5 font-label text-label-sm bg-status-cancelled-bg text-status-cancelled-text focus:outline-none focus:ring-1 focus:ring-terracotta cursor-pointer">
+                  <option value="yangi">yangi</option>
+                  <option value="tayyorlanmoqda">tayyorlanmoqda</option>
+                  <option value="bekor_qilindi" selected>bekor_qilindi</option>
+                </select>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    function styleSelect(sel) {
+      const base = 'rounded-full border border-outline-variant px-3 py-1.5 font-label text-label-sm focus:outline-none focus:ring-1 focus:ring-terracotta cursor-pointer ';
+      if (sel.value === 'yangi') {
+        sel.className = base + 'bg-status-new-bg text-status-new-text';
+      } else if (sel.value === 'tayyorlanmoqda') {
+        sel.className = base + 'bg-status-preparing-bg text-status-preparing-text';
+      } else {
+        sel.className = base + 'bg-status-cancelled-bg text-status-cancelled-text';
+      }
+    }
+  </script>
+
+
+</body></html>

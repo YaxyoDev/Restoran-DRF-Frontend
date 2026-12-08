@@ -1,0 +1,189 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account — Tava</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'terracotta': '#E85D04',
+        'on-terracotta': '#1A1A1A',
+        'terracotta-soft': '#FFEDE7',
+        'on-terracotta-soft': '#581E00',
+        'primary': '#B84400',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#9E3A00',
+        'secondary': '#474746',
+        'on-secondary': '#FFFFFF',
+        'background': '#FAFAFA',
+        'on-background': '#1A1A1A',
+        'surface': '#FFFFFF',
+        'on-surface': '#1A1A1A',
+        'surface-container-low': '#F3F0EF',
+        'surface-container': '#E5E2E1',
+        'on-surface-variant': '#474746',
+        'muted': '#5F5E5E',
+        'outline': '#787776',
+        'outline-variant': '#E5E2E1',
+        'status-new-bg': '#E3DFFF',
+        'status-new-text': '#1F00A4',
+        'status-preparing-bg': '#FFEDE3',
+        'status-preparing-text': '#6E3900',
+        'status-cancelled-bg': '#FFEDEA',
+        'status-cancelled-text': '#93000B',
+        'status-paid-bg': '#C9FDD4',
+        'status-paid-text': '#05381D',
+        'status-unpaid-bg': '#F3F0EF',
+        'status-unpaid-text': '#474746',
+        'success': '#215032',
+        'on-success': '#FFFFFF',
+        'warning': '#904D00',
+        'on-warning': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'card-dark': '#1C1B1B',
+        'on-card-dark': '#FFFFFF',
+        'card-terracotta': '#7C2E00',
+        'on-card-terracotta': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-lg': ['20px', { lineHeight: '28px', letterSpacing: '0.5px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;family=Red+Hat+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[1024px] bg-background flex flex-col items-center justify-center p-4 sm:p-6" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <div class="w-full max-w-md flex flex-col gap-6">
+      <div class="flex flex-col items-center gap-2 text-center">
+        <div class="w-11 h-11 rounded-lg bg-terracotta text-on-terracotta flex items-center justify-center">
+          <span class="material-symbols-outlined text-[24px]" aria-hidden="true">skillet</span>
+        </div>
+        <span data-design-text-token="headline-md" class="font-headline text-headline-md text-on-background">Tava</span>
+      </div>
+
+      <!-- COMPONENT: card-elevated -->
+      <main data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface text-on-surface border border-outline-variant rounded-xl p-6 sm:p-8 flex flex-col gap-6">
+        <header class="flex flex-col gap-1">
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Create your account</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Join Tava to order meals, save cards, and track live kitchen status.</p>
+        </header>
+
+        <form action="../auth-otp/OtpVerification.html" method="get" class="flex flex-col gap-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- COMPONENT: input-field-text -->
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5 w-full">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Username</span>
+              <input type="text" name="username" required placeholder="amira_k" autocomplete="username" class="w-full rounded border border-outline-variant bg-surface px-3.5 py-2.5 font-body text-body-md text-on-surface placeholder:text-muted focus:border-terracotta focus:ring-1 focus:ring-terracotta focus:outline-none transition-colors duration-state-change">
+            </label>
+
+            <!-- COMPONENT: input-field-text -->
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5 w-full">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Full name</span>
+              <input type="text" name="full_name" required placeholder="Amira Karimova" autocomplete="name" class="w-full rounded border border-outline-variant bg-surface px-3.5 py-2.5 font-body text-body-md text-on-surface placeholder:text-muted focus:border-terracotta focus:ring-1 focus:ring-terracotta focus:outline-none transition-colors duration-state-change">
+            </label>
+          </div>
+
+          <!-- COMPONENT: input-field-icon -->
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-1.5 w-full">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Email</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Optional</span>
+            </div>
+            <div class="relative flex items-center">
+              <span aria-hidden="true" class="material-symbols-outlined text-[18px] text-muted absolute left-3 pointer-events-none">mail</span>
+              <input type="email" name="email" placeholder="amira@tava.kitchen" inputmode="email" autocomplete="email" class="w-full rounded border border-outline-variant bg-surface pl-10 pr-3.5 py-2.5 font-body text-body-md text-on-surface placeholder:text-muted focus:border-terracotta focus:ring-1 focus:ring-terracotta focus:outline-none transition-colors duration-state-change">
+            </div>
+          </label>
+
+          <!-- COMPONENT: input-field-text -->
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-1.5 w-full">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Password</span>
+            <input type="password" name="password" required placeholder="Minimum 8 characters" autocomplete="new-password" class="w-full rounded border border-outline-variant bg-surface px-3.5 py-2.5 font-body text-body-md text-on-surface placeholder:text-muted focus:border-terracotta focus:ring-1 focus:ring-terracotta focus:outline-none transition-colors duration-state-change">
+          </label>
+
+          <!-- COMPONENT: input-field-text -->
+          <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-1.5 w-full">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Confirm password</span>
+            <input type="password" name="confirm_password" required placeholder="Re-enter your password" autocomplete="new-password" class="w-full rounded border border-outline-variant bg-surface px-3.5 py-2.5 font-body text-body-md text-on-surface placeholder:text-muted focus:border-terracotta focus:ring-1 focus:ring-terracotta focus:outline-none transition-colors duration-state-change">
+          </label>
+
+          <!-- COMPONENT: button-primary -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="mt-2 w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta focus-visible:ring-offset-2 transition-colors duration-state-change cursor-pointer">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Create Account</span>
+          </button>
+        </form>
+
+        <footer class="pt-4 border-t border-outline-variant flex items-center justify-center gap-1.5">
+          <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Already have an account?</span>
+          <a href="../auth-login/Login.html" data-design-text-token="label-lg" class="font-label text-label-lg text-primary hover:text-primary-hover underline-offset-4 hover:underline">Sign In</a>
+        </footer>
+      </main>
+    </div>
+  </div>
+
+
+</body></html>

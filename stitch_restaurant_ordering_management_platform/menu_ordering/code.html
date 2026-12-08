@@ -1,0 +1,486 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menu &amp; Ordering — Tava</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'terracotta': '#E85D04',
+        'on-terracotta': '#1A1A1A',
+        'terracotta-soft': '#FFEDE7',
+        'on-terracotta-soft': '#581E00',
+        'primary': '#B84400',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#9E3A00',
+        'secondary': '#474746',
+        'on-secondary': '#FFFFFF',
+        'background': '#FAFAFA',
+        'on-background': '#1A1A1A',
+        'surface': '#FFFFFF',
+        'on-surface': '#1A1A1A',
+        'surface-container-low': '#F3F0EF',
+        'surface-container': '#E5E2E1',
+        'on-surface-variant': '#474746',
+        'muted': '#5F5E5E',
+        'outline': '#787776',
+        'outline-variant': '#E5E2E1',
+        'status-new-bg': '#E3DFFF',
+        'status-new-text': '#1F00A4',
+        'status-preparing-bg': '#FFEDE3',
+        'status-preparing-text': '#6E3900',
+        'status-cancelled-bg': '#FFEDEA',
+        'status-cancelled-text': '#93000B',
+        'status-paid-bg': '#C9FDD4',
+        'status-paid-text': '#05381D',
+        'status-unpaid-bg': '#F3F0EF',
+        'status-unpaid-text': '#474746',
+        'success': '#215032',
+        'on-success': '#FFFFFF',
+        'warning': '#904D00',
+        'on-warning': '#FFFFFF',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'card-dark': '#1C1B1B',
+        'on-card-dark': '#FFFFFF',
+        'card-terracotta': '#7C2E00',
+        'on-card-terracotta': '#FFFFFF',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-lg': ['20px', { lineHeight: '28px', letterSpacing: '0.5px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;family=Red+Hat+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-background text-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col bg-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Shared Customer Top Navbar -->
+    <header class="h-16 bg-surface border-b border-outline-variant sticky top-0 z-30">
+      <div class="max-w-7xl mx-auto h-full px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-6 lg:gap-8">
+          <a href="../customer-menu/MenuOrdering.html" class="flex items-center gap-2.5 shrink-0">
+            <div class="w-9 h-9 rounded-lg bg-terracotta text-on-terracotta flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">skillet</span>
+            </div>
+            <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Tava</span>
+          </a>
+
+          <nav aria-label="Main navigation" class="hidden md:flex items-center gap-1">
+            <a href="../customer-menu/MenuOrdering.html" aria-current="page" class="px-3 py-1.5 rounded bg-terracotta-soft text-on-terracotta-soft font-label text-label-lg">
+              <span data-design-text-token="label-lg">Menu</span>
+            </a>
+            <a href="../customer-orders/MyOrders.html" class="px-3 py-1.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">My Orders</span>
+            </a>
+            <a href="../customer-cards/CardsWallet.html" class="px-3 py-1.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Cards</span>
+            </a>
+            <a href="../admin-dishes/AdminDishes.html" class="px-3 py-1.5 rounded text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low font-label text-label-lg transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Admin</span>
+            </a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <div class="relative">
+            <button type="button" onclick="document.getElementById(&#39;user-menu-dropdown&#39;).classList.toggle(&#39;hidden&#39;)" class="flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg border border-outline-variant bg-surface hover:bg-surface-container-low transition-colors duration-state-change cursor-pointer">
+              <div class="w-7 h-7 rounded-full bg-terracotta-soft text-on-terracotta-soft flex items-center justify-center font-label text-label-sm">AK</div>
+              <div class="hidden sm:flex flex-col items-start text-left">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface leading-tight">Amira Karimova</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant leading-tight">@amira_k</span>
+              </div>
+              <span class="material-symbols-outlined text-[18px] text-on-surface-variant" aria-hidden="true">expand_more</span>
+            </button>
+
+            <div id="user-menu-dropdown" class="hidden absolute right-0 mt-2 w-48 bg-surface border border-outline-variant rounded-lg shadow-sm py-1.5 z-40">
+              <a href="../customer-profile/UserProfile.html" class="flex items-center gap-2.5 px-4 py-2 font-body text-body-md text-on-surface hover:bg-surface-container-low">
+                <span class="material-symbols-outlined text-[18px] text-on-surface-variant" aria-hidden="true">person</span>
+                <span data-design-text-token="body-md">Profile</span>
+              </a>
+              <div class="my-1 border-t border-outline-variant"></div>
+              <a href="../auth-login/Login.html" class="flex items-center gap-2.5 px-4 py-2 font-body text-body-md text-error hover:bg-status-cancelled-bg">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+                <span data-design-text-token="body-md">Logout</span>
+              </a>
+            </div>
+          </div>
+
+          <button type="button" onclick="document.getElementById(&#39;mobile-nav&#39;).classList.toggle(&#39;hidden&#39;)" aria-label="Toggle menu" class="md:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-outline-variant bg-surface text-on-surface">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobile-nav" class="hidden md:hidden bg-surface border-b border-outline-variant px-4 py-3 flex flex-col gap-1">
+        <a href="../customer-menu/MenuOrdering.html" class="px-3 py-2 rounded bg-terracotta-soft text-on-terracotta-soft font-label text-label-lg">Menu</a>
+        <a href="../customer-orders/MyOrders.html" class="px-3 py-2 rounded text-on-surface-variant font-label text-label-lg">My Orders</a>
+        <a href="../customer-cards/CardsWallet.html" class="px-3 py-2 rounded text-on-surface-variant font-label text-label-lg">Cards</a>
+        <a href="../admin-dishes/AdminDishes.html" class="px-3 py-2 rounded text-on-surface-variant font-label text-label-lg">Admin</a>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Left: Menu & Categories -->
+        <section class="lg:col-span-8 flex flex-col gap-6">
+          <div class="flex flex-col gap-1">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-background">Today’s Kitchen Menu</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Fresh seasonal plates prepared to order from our wood-fired kitchen.</p>
+          </div>
+
+          <!-- Horizontal Scrollable Category Filter Pills -->
+          <div role="tablist" aria-label="Dish categories" class="flex items-center gap-2 overflow-x-auto pb-1">
+            <button type="button" onclick="filterCategory(&#39;All&#39;, this)" class="cat-pill shrink-0 px-4 py-2 rounded-full bg-on-surface text-surface font-label text-label-md transition-colors duration-state-change cursor-pointer">
+              <span data-design-text-token="label-md">All</span>
+            </button>
+            <button type="button" onclick="filterCategory(&#39;Salads&#39;, this)" class="cat-pill shrink-0 px-4 py-2 rounded-full bg-surface border border-outline-variant text-on-surface-variant hover:text-on-surface font-label text-label-md transition-colors duration-state-change cursor-pointer">
+              <span data-design-text-token="label-md">Salads</span>
+            </button>
+            <button type="button" onclick="filterCategory(&#39;Main Dishes&#39;, this)" class="cat-pill shrink-0 px-4 py-2 rounded-full bg-surface border border-outline-variant text-on-surface-variant hover:text-on-surface font-label text-label-md transition-colors duration-state-change cursor-pointer">
+              <span data-design-text-token="label-md">Main Dishes</span>
+            </button>
+            <button type="button" onclick="filterCategory(&#39;Drinks&#39;, this)" class="cat-pill shrink-0 px-4 py-2 rounded-full bg-surface border border-outline-variant text-on-surface-variant hover:text-on-surface font-label text-label-md transition-colors duration-state-change cursor-pointer">
+              <span data-design-text-token="label-md">Drinks</span>
+            </button>
+            <button type="button" onclick="filterCategory(&#39;Desserts&#39;, this)" class="cat-pill shrink-0 px-4 py-2 rounded-full bg-surface border border-outline-variant text-on-surface-variant hover:text-on-surface font-label text-label-md transition-colors duration-state-change cursor-pointer">
+              <span data-design-text-token="label-md">Desserts</span>
+            </button>
+          </div>
+
+          <!-- Dish Grid -->
+          <div id="dish-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5 items-stretch">
+            <!-- Dish 1 -->
+            <article data-category="Salads" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="dish-card bg-surface border border-outline-variant rounded-lg overflow-hidden flex flex-col justify-between h-full">
+              <div>
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDdQHPno7rrYWzji9QQ7FaFYZF8io_mqe1j0J1TmoXeRRsOVuy26-RiFBHt4Ks2sxHjlrdH05-nh4lXUGpuyk34-B-Tfm7h0hBDDMFZ-HsGxpPb2909hrSSBIc6ZwhcTwZKE2rQyEqlMFUBzsdIRmfrqbOuL4VJ3Rnjzf_3GcWWH3DBP5LNL3oY9JG7tbdy4YNMARtEmUQ8Wb8rli53DevBNL4G2NxyQAmGvvaIzz21wTLU7rcfXRiI394OJg" alt="Burrata and Heirloom Tomato Salad" class="w-full h-44 object-cover">
+                <div class="p-4 flex flex-col gap-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <span data-design-text-token="label-sm" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-surface-container-low text-on-surface-variant font-label text-label-sm">Salads</span>
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">$14.50</span>
+                  </div>
+                  <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Burrata &amp; Heirloom Salad</h2>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">Creamy burrata, basil oil, and toasted sourdough croutons.</p>
+                </div>
+              </div>
+              <footer class="px-4 pb-4 pt-2 flex items-center justify-between gap-2" data-dish-id="1" data-dish-name="Burrata &amp; Heirloom Salad" data-dish-price="14.50">
+                <!-- Quantity Stepper (active in cart) -->
+                <div class="w-full flex items-center justify-between rounded border border-outline-variant bg-surface-container-low px-2 py-1.5">
+                  <button type="button" onclick="updateQty(1, -1)" aria-label="Decrease quantity" class="w-7 h-7 rounded bg-surface border border-outline-variant text-on-surface flex items-center justify-center hover:bg-surface-container cursor-pointer">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">remove</span>
+                  </button>
+                  <span id="qty-1" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface tabular-nums">1</span>
+                  <button type="button" onclick="updateQty(1, 1)" aria-label="Increase quantity" class="w-7 h-7 rounded bg-primary text-on-primary flex items-center justify-center hover:bg-primary-hover cursor-pointer">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+                  </button>
+                </div>
+              </footer>
+            </article>
+
+            <!-- Dish 2 -->
+            <article data-category="Main Dishes" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="dish-card bg-surface border border-outline-variant rounded-lg overflow-hidden flex flex-col justify-between h-full">
+              <div>
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAQmknDngVtFIi2OinNuOmiESdEkfM4idnoDB3zParfIQ6D5unV0MlXniA-xMRNH9khy9vpZMYWcNT4k1n4FA0cjwd2l3XRND_WF2ncChEoHDvRm2Ddh41pXHV3DIzxv-n7jZC0HeD9GmJVTmVA5cdd412XFTgM6FSi1vNkDoUbPt6jzhpCRbe547PrTCjjB4uQnuyG-t8oDLwDnY9uWM47TwaoccOUZO971mSnKWDpyVIRFLqXQ_LQRYgXcg" alt="Charred Wild Salmon" class="w-full h-44 object-cover">
+                <div class="p-4 flex flex-col gap-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <span data-design-text-token="label-sm" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-surface-container-low text-on-surface-variant font-label text-label-sm">Main Dishes</span>
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">$24.00</span>
+                  </div>
+                  <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Charred Wild Salmon</h2>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">Seared salmon fillet with asparagus, charred lemon, and herb butter.</p>
+                </div>
+              </div>
+              <footer class="px-4 pb-4 pt-2" data-dish-id="2" data-dish-name="Charred Wild Salmon" data-dish-price="24.00">
+                <div class="w-full flex items-center justify-between rounded border border-outline-variant bg-surface-container-low px-2 py-1.5">
+                  <button type="button" onclick="updateQty(2, -1)" aria-label="Decrease quantity" class="w-7 h-7 rounded bg-surface border border-outline-variant text-on-surface flex items-center justify-center hover:bg-surface-container cursor-pointer">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">remove</span>
+                  </button>
+                  <span id="qty-2" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface tabular-nums">1</span>
+                  <button type="button" onclick="updateQty(2, 1)" aria-label="Increase quantity" class="w-7 h-7 rounded bg-primary text-on-primary flex items-center justify-center hover:bg-primary-hover cursor-pointer">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+                  </button>
+                </div>
+              </footer>
+            </article>
+
+            <!-- Dish 3 -->
+            <article data-category="Main Dishes" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="dish-card bg-surface border border-outline-variant rounded-lg overflow-hidden flex flex-col justify-between h-full">
+              <div>
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrACU8imrAIT9l_ciOpHY3NmKqd5yoQJpnC5NnVdr4HTbtFKn-YmPkW0EL_CcZMezO_h1eITIf4SbKoe9HSea7xGeuiLjC0IrONb3p-7PzEiYLfUVK9Nl7ZH3XWJRgFppq7QtZ6QONjqwLeIbysl8N6Nq_cYXF7_sx7T4f6998K2VtulDr6vl5ZWcWHtOurUjBd95rW6Yl2C6rjRy43m47hZpaNzHmPbM4w0lUw2HnGrs8-5vGNdwJC32j2ZGQ" alt="Black Truffle Tagliatelle" class="w-full h-44 object-cover">
+                <div class="p-4 flex flex-col gap-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <span data-design-text-token="label-sm" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-surface-container-low text-on-surface-variant font-label text-label-sm">Main Dishes</span>
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">$21.50</span>
+                  </div>
+                  <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Black Truffle Tagliatelle</h2>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">Handmade ribbon pasta, roasted wild mushrooms, and aged parmesan.</p>
+                </div>
+              </div>
+              <footer class="px-4 pb-4 pt-2" data-dish-id="3" data-dish-name="Black Truffle Tagliatelle" data-dish-price="21.50">
+                <button type="button" onclick="addToCart(3)" class="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change cursor-pointer">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Add to Cart</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Dish 4 -->
+            <article data-category="Main Dishes" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="dish-card bg-surface border border-outline-variant rounded-lg overflow-hidden flex flex-col justify-between h-full">
+              <div>
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrC6lqWbantdt1ZE1Oxo9Gxv8puhwqxE41mv8HpLLRh07dFIrehem0AfaX_t5PTPGNg8bwAzC1RjN_EVaPRjwqudF8KkAPIzNXOvTEjP89Ut8gm79y-Tx8XR2PmyT0VQX9Dq-38eV7B9jZmKlYEl3BEgoNY5Ykh55zKuJLNz_90XDQRqlX6yEnjwD2ibUbGn5Nt31YSM43RCsCLQNX3NT7ai30Es6cF9v0YDf-gXxUw8NQXRpu6DgjAOEJdm" alt="Wood-Fired Lamb Skewers" class="w-full h-44 object-cover">
+                <div class="p-4 flex flex-col gap-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <span data-design-text-token="label-sm" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-surface-container-low text-on-surface-variant font-label text-label-sm">Main Dishes</span>
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">$22.00</span>
+                  </div>
+                  <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Wood-Fired Lamb Skewers</h2>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">Spiced lamb with sumac onions, warm flatbread, and tahini yogurt.</p>
+                </div>
+              </div>
+              <footer class="px-4 pb-4 pt-2" data-dish-id="4" data-dish-name="Wood-Fired Lamb Skewers" data-dish-price="22.00">
+                <button type="button" onclick="addToCart(4)" class="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change cursor-pointer">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Add to Cart</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Dish 5 -->
+            <article data-category="Drinks" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="dish-card bg-surface border border-outline-variant rounded-lg overflow-hidden flex flex-col justify-between h-full">
+              <div>
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCW8bwxXBC9h7ef4_4OaS2Rdfr9MgjLvbtGN9MMp6VhyQjbjmQ-81rMjo5jyp-CI21Sd4r1--m1YMqoLjSVAjou3uS1uzFk7_rL6GYbJnae36pUiBpkmLFAjDjTPmNfw-snCbWQlpEEBV3a7Ya16-7e9iWYmXidbTW-EmKZG-nFOmITAswQ3HABAdY4X3koVqt7jK6Zm20TLK_YkMkYxeAN_KL6kV4azdAwkjNotj3iQyT6ERVqD-wtJW2Fug" alt="Blood Orange Rosemary Spritz" class="w-full h-44 object-cover">
+                <div class="p-4 flex flex-col gap-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <span data-design-text-token="label-sm" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-surface-container-low text-on-surface-variant font-label text-label-sm">Drinks</span>
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">$7.50</span>
+                  </div>
+                  <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Blood Orange Spritz</h2>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">Chilled sparkling blood orange with fresh rosemary and citrus zest.</p>
+                </div>
+              </div>
+              <footer class="px-4 pb-4 pt-2" data-dish-id="5" data-dish-name="Blood Orange Spritz" data-dish-price="7.50">
+                <button type="button" onclick="addToCart(5)" class="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change cursor-pointer">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Add to Cart</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Dish 6 -->
+            <article data-category="Desserts" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="dish-card bg-surface border border-outline-variant rounded-lg overflow-hidden flex flex-col justify-between h-full">
+              <div>
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCVxFxU5H6zPihdHUzCbg8Rlx0k2xBvBe9u6067FqIquPDQwHMBp_4JKbMMcWMrZAt5ujNNfkABGFFPix8_dPjdLi_DIgnRQ-EvE36CDb9_lPE-j8gyk9Bb3sw7JypiSjUFy15P1dlAxcSI3a9_NwbfaHTh94mHSufSPfETt0hUQ032BRhsWKkE4SsvnHhG9A6E1r8uFPn0dsN5q0-P7Zu1tnHCiAko879-AUqERq1IFGhwGpJ_" alt="Espresso Mascarpone Tiramisu" class="w-full h-44 object-cover">
+                <div class="p-4 flex flex-col gap-2">
+                  <div class="flex items-center justify-between gap-2">
+                    <span data-design-text-token="label-sm" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-surface-container-low text-on-surface-variant font-label text-label-sm">Desserts</span>
+                    <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface tabular-nums">$9.50</span>
+                  </div>
+                  <h2 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Espresso Tiramisu</h2>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">Savoiardi biscuits soaked in dark espresso with whipped mascarpone.</p>
+                </div>
+              </div>
+              <footer class="px-4 pb-4 pt-2" data-dish-id="6" data-dish-name="Espresso Tiramisu" data-dish-price="9.50">
+                <button type="button" onclick="addToCart(6)" class="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change cursor-pointer">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Add to Cart</span>
+                </button>
+              </footer>
+            </article>
+          </div>
+        </section>
+
+        <!-- Right: Sticky Cart / Order Summary Drawer -->
+        <aside class="lg:col-span-4 lg:sticky lg:top-24">
+          <div data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface border border-outline-variant rounded-xl p-6 flex flex-col gap-5 shadow-sm">
+            <header class="flex items-center justify-between border-b border-outline-variant pb-4">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-[20px] text-terracotta" aria-hidden="true">shopping_bag</span>
+                <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Order Summary</h2>
+              </div>
+              <span id="cart-count-badge" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center min-w-[24px] h-6 px-2 rounded-full bg-terracotta-soft text-on-terracotta-soft font-label text-label-sm tabular-nums">2 items</span>
+            </header>
+
+            <ul id="cart-items-list" class="flex flex-col divide-y divide-outline-variant">
+              <li class="py-3 flex items-center justify-between gap-3">
+                <div class="flex flex-col">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Burrata &amp; Heirloom Salad</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">1 × $14.50</span>
+                </div>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface tabular-nums">$14.50</span>
+              </li>
+              <li class="py-3 flex items-center justify-between gap-3">
+                <div class="flex flex-col">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Charred Wild Salmon</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">1 × $24.00</span>
+                </div>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface tabular-nums">$24.00</span>
+              </li>
+            </ul>
+
+            <div class="pt-4 border-t border-outline-variant flex flex-col gap-3">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Total</span>
+                <span id="cart-total" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface tabular-nums">$38.50</span>
+              </div>
+
+              <a href="../customer-orders/MyOrders.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded bg-primary text-on-primary hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta transition-colors duration-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Place Order</span>
+              </a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const cart = {
+      1: { name: 'Burrata & Heirloom Salad', price: 14.50, qty: 1 },
+      2: { name: 'Charred Wild Salmon', price: 24.00, qty: 1 },
+      3: { name: 'Black Truffle Tagliatelle', price: 21.50, qty: 0 },
+      4: { name: 'Wood-Fired Lamb Skewers', price: 22.00, qty: 0 },
+      5: { name: 'Blood Orange Spritz', price: 7.50, qty: 0 },
+      6: { name: 'Espresso Tiramisu', price: 9.50, qty: 0 }
+    };
+
+    function filterCategory(category, btn) {
+      document.querySelectorAll('.cat-pill').forEach(el => {
+        el.className = 'cat-pill shrink-0 px-4 py-2 rounded-full bg-surface border border-outline-variant text-on-surface-variant hover:text-on-surface font-label text-label-md transition-colors duration-state-change cursor-pointer';
+      });
+      btn.className = 'cat-pill shrink-0 px-4 py-2 rounded-full bg-on-surface text-surface font-label text-label-md transition-colors duration-state-change cursor-pointer';
+
+      document.querySelectorAll('.dish-card').forEach(card => {
+        const match = category === 'All' || card.dataset.category === category;
+        card.classList.toggle('hidden', !match);
+      });
+    }
+
+    function addToCart(id) {
+      cart[id].qty += 1;
+      renderCart();
+      renderDishControl(id);
+    }
+
+    function updateQty(id, delta) {
+      cart[id].qty = Math.max(0, cart[id].qty + delta);
+      renderCart();
+      renderDishControl(id);
+    }
+
+    function renderDishControl(id) {
+      const footer = document.querySelector(`footer[data-dish-id="${id}"]`);
+      if (!footer) return;
+      const qty = cart[id].qty;
+      if (qty > 0) {
+        footer.innerHTML = `
+          <div class="w-full flex items-center justify-between rounded border border-outline-variant bg-surface-container-low px-2 py-1.5">
+            <button type="button" onclick="updateQty(${id}, -1)" aria-label="Decrease quantity" class="w-7 h-7 rounded bg-surface border border-outline-variant text-on-surface flex items-center justify-center hover:bg-surface-container cursor-pointer">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">remove</span>
+            </button>
+            <span class="font-label text-label-lg text-on-surface tabular-nums">${qty}</span>
+            <button type="button" onclick="updateQty(${id}, 1)" aria-label="Increase quantity" class="w-7 h-7 rounded bg-primary text-on-primary flex items-center justify-center hover:bg-primary-hover cursor-pointer">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add</span>
+            </button>
+          </div>`;
+      } else {
+        footer.innerHTML = `
+          <button type="button" onclick="addToCart(${id})" class="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change cursor-pointer">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+            <span class="font-label text-label-lg">Add to Cart</span>
+          </button>`;
+      }
+    }
+
+    function renderCart() {
+      const list = document.getElementById('cart-items-list');
+      const totalEl = document.getElementById('cart-total');
+      const countEl = document.getElementById('cart-count-badge');
+      let total = 0;
+      let count = 0;
+      let html = '';
+      Object.values(cart).forEach(item => {
+        if (item.qty > 0) {
+          const line = item.qty * item.price;
+          total += line;
+          count += item.qty;
+          html += `
+            <li class="py-3 flex items-center justify-between gap-3">
+              <div class="flex flex-col">
+                <span class="font-label text-label-lg text-on-surface">${item.name}</span>
+                <span class="font-body text-body-sm text-on-surface-variant tabular-nums">${item.qty} &times; $${item.price.toFixed(2)}</span>
+              </div>
+              <span class="font-label text-label-lg text-on-surface tabular-nums">$${line.toFixed(2)}</span>
+            </li>`;
+        }
+      });
+      list.innerHTML = html || '<li class="py-6 text-center font-body text-body-md text-on-surface-variant">Your cart is empty.</li>';
+      totalEl.textContent = `$${total.toFixed(2)}`;
+      countEl.textContent = `${count} ${count === 1 ? 'item' : 'items'}`;
+    }
+  </script>
+
+
+</body></html>
