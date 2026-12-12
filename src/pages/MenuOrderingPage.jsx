@@ -55,7 +55,8 @@ export default function MenuOrderingPage() {
   const filteredDishes = useMemo(() => {
     if (selectedCategory === 'All') return dishes;
     return dishes.filter((d) => {
-      const catName = categoryNameById[d.Category] || `Category #${d.Category}`;
+      const catId = d.category ?? d.Category;
+      const catName = categoryNameById[catId] || `Category #${catId}`;
       return catName === selectedCategory;
     });
   }, [dishes, selectedCategory, categoryNameById]);
@@ -163,8 +164,11 @@ export default function MenuOrderingPage() {
             <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5 items-stretch">
               {filteredDishes.map((dish) => {
                 const qty = getQtyInCart(dish.id);
-                const catLabel =
-                  categoryNameById[dish.Category] || `Category #${dish.Category}`;
+                const catId = dish.category ?? dish.Category;
+                const catLabel = categoryNameById[catId] || `Category #${catId}`;
+                const hasImageUrl =
+                  typeof dish.image === 'string' &&
+                  (dish.image.startsWith('http') || dish.image.startsWith('/'));
 
                 return (
                   <article
@@ -172,11 +176,19 @@ export default function MenuOrderingPage() {
                     className="bg-surface border border-outline-variant rounded-lg overflow-hidden flex flex-col justify-between h-full"
                   >
                     <div>
-                      <div className="w-full h-36 bg-surface-container-low flex items-center justify-center text-terracotta">
-                        <span className="material-symbols-outlined text-[40px]" aria-hidden="true">
-                          lunch_dining
-                        </span>
-                      </div>
+                      {hasImageUrl ? (
+                        <img
+                          src={dish.image}
+                          alt={dish.name}
+                          className="w-full h-36 object-cover"
+                        />
+                      ) : (
+                        <div className="w-full h-36 bg-surface-container-low flex items-center justify-center text-terracotta">
+                          <span className="material-symbols-outlined text-[40px]" aria-hidden="true">
+                            lunch_dining
+                          </span>
+                        </div>
+                      )}
                       <div className="p-4 flex flex-col gap-2">
                         <div className="flex items-center justify-between gap-2">
                           <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-surface-container-low text-on-surface-variant font-label text-label-sm">

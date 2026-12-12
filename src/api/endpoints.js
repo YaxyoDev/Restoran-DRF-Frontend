@@ -37,6 +37,9 @@ export const cardsApi = {
 };
 
 export const adminApi = {
+  listCategories: (page = 1) => apiRequest(`/api/admin/categorys/?page=${page}`),
+  createCategory: (payload) =>
+    apiRequest('/api/admin/categorys/', { method: 'POST', body: payload }),
   listDishes: (page = 1) => apiRequest(`/api/admin/dishes/?page=${page}`),
   createDish: (payload) =>
     apiRequest('/api/admin/dishes/', { method: 'POST', body: payload }),

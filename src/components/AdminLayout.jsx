@@ -3,6 +3,7 @@ import { Link, NavLink } from 'react-router-dom';
 
 const ADMIN_LINKS = [
   { to: '/admin/dishes', label: 'Dishes Management', icon: 'restaurant_menu' },
+  { to: '/admin/categories', label: 'Categories', icon: 'category' },
   { to: '/admin/orders', label: 'Orders Management', icon: 'receipt_long' },
 ];
 

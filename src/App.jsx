@@ -4,6 +4,7 @@ import Navbar from './components/Navbar';
 import ProtectedRoute from './components/ProtectedRoute';
 import { AuthProvider } from './context/AuthContext';
 import { CartProvider } from './context/CartContext';
+import AdminCategoriesPage from './pages/AdminCategoriesPage';
 import AdminDishesPage from './pages/AdminDishesPage';
 import AdminOrdersPage from './pages/AdminOrdersPage';
 import CardsWalletPage from './pages/CardsWalletPage';
@@ -74,6 +75,16 @@ export default function App() {
                 <ProtectedRoute>
                   <AdminLayout>
                     <AdminDishesPage />
+                  </AdminLayout>
+                </ProtectedRoute>
+              }
+            />
+            <Route
+              path="/admin/categories"
+              element={
+                <ProtectedRoute>
+                  <AdminLayout>
+                    <AdminCategoriesPage />
                   </AdminLayout>
                 </ProtectedRoute>
               }
