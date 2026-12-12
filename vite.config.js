@@ -25,6 +25,11 @@ export default defineConfig({
         changeOrigin: true,
         secure: true,
       },
+      '/media': {
+        target: 'https://restaurant-drf.up.railway.app',
+        changeOrigin: true,
+        secure: true,
+      },
     },
   },
 });

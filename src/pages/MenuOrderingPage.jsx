@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { menuApi, ordersApi } from '../api/endpoints';
+import { adminApi, menuApi, ordersApi } from '../api/endpoints';
 import { useAuth } from '../context/AuthContext';
 import { useCart } from '../context/CartContext';
 import { formatPrice } from '../utils/format';
@@ -12,6 +12,7 @@ export default function MenuOrderingPage() {
 
   const [categories, setCategories] = useState([]);
   const [dishes, setDishes] = useState([]);
+  const [images, setImages] = useState([]);
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -23,13 +24,18 @@ export default function MenuOrderingPage() {
       setLoading(true);
       setError('');
       try {
-        const [catRes, dishRes] = await Promise.all([
+        const [catRes, dishRes, imgRes] = await Promise.allSettled([
           menuApi.getCategories(),
           menuApi.getDishes(),
+          adminApi.listImages(),
         ]);
         if (!active) return;
-        setCategories(catRes?.results || []);
-        setDishes(dishRes?.results || []);
+        if (catRes.status === 'fulfilled') setCategories(catRes.value?.results || []);
+        if (dishRes.status === 'fulfilled') setDishes(dishRes.value?.results || []);
+        if (imgRes.status === 'fulfilled') setImages(imgRes.value?.results || []);
+        if (catRes.status === 'rejected' && dishRes.status === 'rejected') {
+          setError(dishRes.reason?.message || 'Failed to load menu');
+        }
       } catch (err) {
         if (!active) return;
         setError(err.message || 'Failed to load menu');
@@ -42,6 +48,14 @@ export default function MenuOrderingPage() {
       active = false;
     };
   }, []);
+
+  const imageUrlById = useMemo(() => {
+    const map = {};
+    images.forEach((img) => {
+      map[img.id] = img.image;
+    });
+    return map;
+  }, [images]);
 
   const categoryNameById = useMemo(() => {
     const map = {};
@@ -166,9 +180,12 @@ export default function MenuOrderingPage() {
                 const qty = getQtyInCart(dish.id);
                 const catId = dish.category ?? dish.Category;
                 const catLabel = categoryNameById[catId] || `Category #${catId}`;
-                const hasImageUrl =
-                  typeof dish.image === 'string' &&
-                  (dish.image.startsWith('http') || dish.image.startsWith('/'));
+                const resolvedImg =
+                  imageUrlById[dish.image] ||
+                  (typeof dish.image === 'string' &&
+                  (dish.image.startsWith('http') || dish.image.startsWith('/'))
+                    ? dish.image
+                    : null);
 
                 return (
                   <article
@@ -176,9 +193,9 @@ export default function MenuOrderingPage() {
                     className="bg-surface border border-outline-variant rounded-lg overflow-hidden flex flex-col justify-between h-full"
                   >
                     <div>
-                      {hasImageUrl ? (
+                      {resolvedImg ? (
                         <img
-                          src={dish.image}
+                          src={resolvedImg}
                           alt={dish.name}
                           className="w-full h-36 object-cover"
                         />

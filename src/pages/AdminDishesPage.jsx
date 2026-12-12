@@ -5,24 +5,29 @@ import { formatPrice } from '../utils/format';
 export default function AdminDishesPage() {
   const [dishes, setDishes] = useState([]);
   const [categories, setCategories] = useState([]);
+  const [images, setImages] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
   const [modalOpen, setModalOpen] = useState(false);
   const [editingDish, setEditingDish] = useState(null);
   const [form, setForm] = useState({ name: '', price: '', category: '', image: '' });
+  const [selectedFile, setSelectedFile] = useState(null);
+  const [previewUrl, setPreviewUrl] = useState('');
   const [saving, setSaving] = useState(false);
 
   const loadData = useCallback(async () => {
     setLoading(true);
     setError('');
     try {
-      const [dishRes, catRes] = await Promise.all([
+      const [dishRes, catRes, imgRes] = await Promise.all([
         adminApi.listDishes(),
         adminApi.listCategories(),
+        adminApi.listImages(),
       ]);
       setDishes(dishRes?.results || []);
       setCategories(catRes?.results || []);
+      setImages(imgRes?.results || []);
     } catch (err) {
       setError(err.message || 'Failed to load dishes');
     } finally {
@@ -34,6 +39,14 @@ export default function AdminDishesPage() {
     loadData();
   }, [loadData]);
 
+  useEffect(() => {
+    return () => {
+      if (previewUrl && previewUrl.startsWith('blob:')) {
+        URL.revokeObjectURL(previewUrl);
+      }
+    };
+  }, [previewUrl]);
+
   const categoryNameById = useMemo(() => {
     const map = {};
     categories.forEach((c) => {
@@ -41,6 +54,14 @@ export default function AdminDishesPage() {
     });
     return map;
   }, [categories]);
+
+  const imageUrlById = useMemo(() => {
+    const map = {};
+    images.forEach((img) => {
+      map[img.id] = img.image;
+    });
+    return map;
+  }, [images]);
 
   const openAddModal = () => {
     setEditingDish(null);
@@ -51,33 +72,69 @@ export default function AdminDishesPage() {
       category: defaultCat ? String(defaultCat) : '',
       image: '',
     });
+    setSelectedFile(null);
+    setPreviewUrl('');
     setModalOpen(true);
   };
 
   const openEditModal = (dish) => {
     setEditingDish(dish);
     const catId = dish.category ?? dish.Category ?? '';
+    const imgId = dish.image !== undefined && dish.image !== null ? String(dish.image) : '';
     setForm({
       name: dish.name,
       price: String(dish.price),
       category: String(catId),
-      image: dish.image !== undefined && dish.image !== null ? String(dish.image) : '',
+      image: imgId,
     });
+    setSelectedFile(null);
+    setPreviewUrl(imageUrlById[dish.image] || '');
     setModalOpen(true);
+  };
+
+  const handleFileChange = (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (previewUrl && previewUrl.startsWith('blob:')) {
+      URL.revokeObjectURL(previewUrl);
+    }
+    setSelectedFile(file);
+    setPreviewUrl(URL.createObjectURL(file));
+  };
+
+  const handleSelectExistingImage = (img) => {
+    if (previewUrl && previewUrl.startsWith('blob:')) {
+      URL.revokeObjectURL(previewUrl);
+    }
+    setSelectedFile(null);
+    setForm((p) => ({ ...p, image: String(img.id) }));
+    setPreviewUrl(img.image);
   };
 
   const handleSave = async (e) => {
     e.preventDefault();
-    setSaving(true);
     setError('');
-    const payload = {
-      name: form.name.trim(),
-      price: Number(form.price),
-      category: Number(form.category),
-      image: Number(form.image),
-    };
 
+    if (!selectedFile && !form.image) {
+      setError('Please upload an image or choose an existing one.');
+      return;
+    }
+
+    setSaving(true);
     try {
+      let imageId = form.image ? Number(form.image) : null;
+      if (selectedFile) {
+        const uploaded = await adminApi.uploadImage(selectedFile);
+        imageId = uploaded.id;
+      }
+
+      const payload = {
+        name: form.name.trim(),
+        price: Number(form.price),
+        category: Number(form.category),
+        image: imageId,
+      };
+
       if (editingDish) {
         await adminApi.updateDish(editingDish.id, payload);
       } else {
@@ -138,13 +195,13 @@ export default function AdminDishesPage() {
                 <span className="font-label text-label-md">ID</span>
               </th>
               <th scope="col" className="px-5 py-3.5 text-on-surface-variant">
+                <span className="font-label text-label-md">Image</span>
+              </th>
+              <th scope="col" className="px-5 py-3.5 text-on-surface-variant">
                 <span className="font-label text-label-md">Dish Name</span>
               </th>
               <th scope="col" className="px-5 py-3.5 text-on-surface-variant">
                 <span className="font-label text-label-md">Category</span>
-              </th>
-              <th scope="col" className="px-5 py-3.5 text-on-surface-variant">
-                <span className="font-label text-label-md">Image</span>
               </th>
               <th scope="col" className="px-5 py-3.5 text-on-surface-variant">
                 <span className="font-label text-label-md">Price</span>
@@ -170,6 +227,12 @@ export default function AdminDishesPage() {
             ) : (
               dishes.map((dish) => {
                 const catId = dish.category ?? dish.Category;
+                const resolvedImg =
+                  imageUrlById[dish.image] ||
+                  (typeof dish.image === 'string' && dish.image.startsWith('http')
+                    ? dish.image
+                    : null);
+
                 return (
                   <tr
                     key={dish.id}
@@ -181,25 +244,25 @@ export default function AdminDishesPage() {
                       </span>
                     </td>
                     <td className="px-5 py-4">
+                      {resolvedImg ? (
+                        <img
+                          src={resolvedImg}
+                          alt={dish.name}
+                          className="w-11 h-11 rounded object-cover border border-outline-variant"
+                        />
+                      ) : (
+                        <div className="w-11 h-11 rounded bg-surface-container-low text-muted flex items-center justify-center">
+                          <span className="material-symbols-outlined text-[20px]">image</span>
+                        </div>
+                      )}
+                    </td>
+                    <td className="px-5 py-4">
                       <span className="font-label text-label-lg text-on-surface">{dish.name}</span>
                     </td>
                     <td className="px-5 py-4">
                       <span className="inline-flex px-2.5 py-1 rounded-full bg-surface-container-low text-on-surface-variant font-label text-label-sm">
                         {categoryNameById[catId] || `Category #${catId}`}
                       </span>
-                    </td>
-                    <td className="px-5 py-4">
-                      {typeof dish.image === 'string' && dish.image.startsWith('http') ? (
-                        <img
-                          src={dish.image}
-                          alt={dish.name}
-                          className="w-10 h-10 rounded object-cover border border-outline-variant"
-                        />
-                      ) : (
-                        <span className="font-mono text-mono-md text-on-surface-variant tabular-nums">
-                          {dish.image ?? '—'}
-                        </span>
-                      )}
                     </td>
                     <td className="px-5 py-4">
                       <span className="font-body text-body-md text-on-surface tabular-nums">
@@ -240,7 +303,7 @@ export default function AdminDishesPage() {
           <div
             role="dialog"
             aria-modal="true"
-            className="bg-surface border border-outline-variant rounded-xl max-w-md w-full p-6 flex flex-col gap-5 shadow-lg"
+            className="bg-surface border border-outline-variant rounded-xl max-w-md w-full p-6 flex flex-col gap-5 shadow-lg max-h-[90vh] overflow-y-auto"
           >
             <header className="flex items-center justify-between border-b border-outline-variant pb-4">
               <h2 className="font-headline text-headline-sm text-on-surface">
@@ -306,19 +369,64 @@ export default function AdminDishesPage() {
                 )}
               </label>
 
-              <label className="flex flex-col gap-1.5">
-                <span className="font-label text-label-md text-on-surface">Image (ID)</span>
-                <input
-                  type="number"
-                  required
-                  min="0"
-                  step="1"
-                  value={form.image}
-                  onChange={(e) => setForm((p) => ({ ...p, image: e.target.value }))}
-                  placeholder="1"
-                  className="w-full rounded border border-outline-variant bg-surface px-3.5 py-2.5 font-body text-body-md text-on-surface tabular-nums placeholder:text-muted focus:border-terracotta focus:ring-1 focus:ring-terracotta focus:outline-none"
-                />
-              </label>
+              <div className="flex flex-col gap-2">
+                <span className="font-label text-label-md text-on-surface">Dish Image</span>
+
+                {previewUrl && (
+                  <img
+                    src={previewUrl}
+                    alt="Preview"
+                    className="w-full h-36 object-cover rounded-lg border border-outline-variant"
+                  />
+                )}
+
+                <label className="flex flex-col items-center justify-center gap-1.5 rounded-lg border border-dashed border-outline bg-surface-container-low px-4 py-4 cursor-pointer hover:border-terracotta transition-colors duration-state-change">
+                  <span className="material-symbols-outlined text-[24px] text-terracotta">
+                    cloud_upload
+                  </span>
+                  <span className="font-label text-label-md text-on-surface">
+                    {selectedFile ? selectedFile.name : 'Upload image file'}
+                  </span>
+                  <span className="font-body text-body-sm text-on-surface-variant">
+                    PNG, JPG, WEBP
+                  </span>
+                  <input
+                    type="file"
+                    accept="image/*"
+                    onChange={handleFileChange}
+                    className="hidden"
+                  />
+                </label>
+
+                {images.length > 0 && (
+                  <div className="flex flex-col gap-1.5 pt-1">
+                    <span className="font-body text-body-sm text-on-surface-variant">
+                      Or select an uploaded image:
+                    </span>
+                    <div className="flex items-center gap-2 overflow-x-auto pb-1">
+                      {images.map((img) => {
+                        const isSelected = !selectedFile && String(img.id) === String(form.image);
+                        return (
+                          <button
+                            key={img.id}
+                            type="button"
+                            onClick={() => handleSelectExistingImage(img)}
+                            className={`shrink-0 w-12 h-12 rounded overflow-hidden border-2 cursor-pointer ${
+                              isSelected ? 'border-terracotta' : 'border-outline-variant'
+                            }`}
+                          >
+                            <img
+                              src={img.image}
+                              alt={`Image #${img.id}`}
+                              className="w-full h-full object-cover"
+                            />
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
+              </div>
 
               <footer className="pt-3 flex items-center justify-end gap-2">
                 <button

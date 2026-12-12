@@ -40,6 +40,12 @@ export const adminApi = {
   listCategories: (page = 1) => apiRequest(`/api/admin/categorys/?page=${page}`),
   createCategory: (payload) =>
     apiRequest('/api/admin/categorys/', { method: 'POST', body: payload }),
+  listImages: (page = 1) => apiRequest(`/api/admin/images/?page=${page}`),
+  uploadImage: (file) => {
+    const formData = new FormData();
+    formData.append('image', file);
+    return apiRequest('/api/admin/images/', { method: 'POST', body: formData });
+  },
   listDishes: (page = 1) => apiRequest(`/api/admin/dishes/?page=${page}`),
   createDish: (payload) =>
     apiRequest('/api/admin/dishes/', { method: 'POST', body: payload }),
